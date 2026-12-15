@@ -131,3 +131,26 @@ test("incident lifecycle", async (t) => {
       }
     });
 });
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+test("journaled incident survives immediate MongoDB restart", async () => {
+  const dbPath = await mkdtemp(join(tmpdir(), "shiftlog-"));
+  for (const first of [true, false]) {
+    const mongo = await MongoMemoryServer.create({
+      instance: { dbPath, storageEngine: "wiredTiger" },
+    });
+    const client = await MongoClient.connect(mongo.getUri(), {
+      writeConcern: { j: true },
+    });
+    try {
+      const records = client.db("shiftlog").collection("incidents");
+      if (first) await records.insertOne({ title: "Restart check" });
+      assert.equal(await records.countDocuments({ title: "Restart check" }), 1);
+    } finally {
+      await client.close();
+      await mongo.stop({ doCleanup: !first, force: !first });
+    }
+  }
+});

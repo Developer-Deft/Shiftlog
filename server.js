@@ -13,6 +13,7 @@ if (!process.env.MONGODB_URI) {
   });
 }
 const client = new MongoClient(process.env.MONGODB_URI || local.getUri(), {
+  writeConcern: { j: true },
   serverSelectionTimeoutMS: 5000,
 });
 await client.connect();
