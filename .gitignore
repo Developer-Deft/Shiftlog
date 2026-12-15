@@ -1,0 +1,8 @@
+.tools/
+node_modules/
+dist/
+.data/
+.env*
+*.log
+Start Shiftlog.cmd
+Code0-practice.md

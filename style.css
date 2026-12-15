@@ -1,0 +1,271 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px/1.5 "Segoe UI",
+    sans-serif;
+  background: #f6f7fb;
+  color: #19253b;
+}
+header {
+  background: #14233e;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 18px 0;
+}
+header div,
+main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header b {
+  display: inline-block;
+  text-align: center;
+  background: #adf3ce;
+  color: #132a39;
+  border-radius: 9px;
+  width: 33px;
+  margin-right: 6px;
+}
+header small {
+  float: right;
+  color: #bcc7dc;
+  margin-top: 7px;
+}
+main {
+  padding: 44px 0;
+}
+aside {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+p,
+small {
+  color: #61708a;
+}
+small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  padding: 10px 15px;
+  background: white;
+  border: 1px solid #d7deea;
+  border-radius: 9px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+button:hover,
+.row:hover {
+  background: #eef2ff;
+}
+.primary {
+  background: #364fc7;
+  color: white;
+  border: 0;
+  padding: 12px 19px;
+}
+.primary:hover {
+  background: #243aa5;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 30px 0;
+}
+nav button {
+  text-align: left;
+  padding: 18px;
+  color: #52617b;
+}
+nav strong {
+  display: block;
+  font-size: 30px;
+  color: #19253b;
+  margin-top: 6px;
+}
+[aria-pressed="true"] {
+  border-color: #435cda;
+  background: #eef1ff;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: #596deb;
+}
+.s1 {
+  background: #ed8426;
+}
+.s2 {
+  background: #2893de;
+}
+.s3 {
+  background: #17a779;
+}
+aside input {
+  width: min(360px, 70%);
+  min-width: 0;
+}
+.list {
+  border: 1px solid #dfe4ef;
+  border-radius: 13px;
+  overflow: hidden;
+  margin-top: 16px;
+  background: white;
+}
+.row {
+  display: grid;
+  grid-template-columns: 35% 12% 19% 15% 19%;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid #e6eaf2;
+  width: 100%;
+  padding: 20px;
+  font-weight: 400;
+  white-space: normal;
+  font-size: 14px;
+}
+.row span,
+h2,
+article {
+  overflow-wrap: anywhere;
+  padding-right: 6px;
+}
+.heading {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #f0f3f9;
+  color: #53637b;
+  padding: 14px 20px;
+  border: 0;
+  font-weight: 600;
+}
+.P1,
+.P2,
+.P3 {
+  width: fit-content;
+  padding: 3px 9px !important;
+  border-radius: 6px;
+  font-weight: 700;
+  background: #ffe3e6;
+  color: #a51d35;
+}
+.P2 {
+  background: #fff0d2;
+  color: #915100;
+}
+.P3 {
+  background: #e6eeff;
+  color: #37569f;
+}
+.list p {
+  text-align: center;
+  padding: 60px 15px;
+}
+dialog {
+  width: min(490px, 95%);
+  border: none;
+  color: inherit;
+  border-radius: 16px;
+  padding: 28px;
+}
+dialog::backdrop {
+  background: #101e3a80;
+}
+.close {
+  float: right;
+  padding: 0 9px;
+  font-size: 22px;
+}
+label {
+  display: block;
+  margin: 14px 0;
+  font-weight: 600;
+}
+label > * {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+  margin-top: 5px;
+}
+textarea {
+  min-height: 90px;
+}
+section {
+  max-height: 200px;
+  overflow: auto;
+}
+article {
+  margin-top: 12px;
+  background: #f4f6fb;
+  padding: 12px;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+[role="alert"] {
+  color: #ae183c;
+  margin-bottom: 10px;
+}
+@media (max-width: 760px) {
+  nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 18px 0;
+  }
+  nav button {
+    padding: 12px;
+    font-size: 13px;
+  }
+  main {
+    padding: 22px 0;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  aside p,
+  header small,
+  .heading {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 15px;
+  }
+  .row span:first-child {
+    grid-column: span 2;
+  }
+  .primary {
+    padding: 11px;
+    font-size: 14px;
+  }
+}
