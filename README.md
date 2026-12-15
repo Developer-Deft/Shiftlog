@@ -22,6 +22,10 @@ Open http://127.0.0.1:3000. The first launch downloads a real MongoDB server thr
 2. Open the row, select **Monitoring**, and record the rollback and what to watch. Save and refresh.
 3. Filter to Monitoring and search for Payments. Reopen the incident to see both notes. Mark it **Resolved** with the recovery evidence. A recurrence can be logged by returning to Investigating.
 
+## End-of-shift summary
+
+Select **Preview handoff** to fetch all unresolved incidents, even when the board is filtered. The summary lists P1 before P2 and P3 and includes the latest note, service, owner, status and local update time. Review it before choosing **Copy summary**. Nothing is sent automatically. Reopen the preview to pick up changes made since it was generated.
+
 ## How it works
 
 React in main.jsx owns the board, search and editor. Vite builds static assets into dist. Node in server.js connects to MongoDB before starting Express. The same Express server serves both the UI and JSON API, so no separate frontend port is required.
@@ -54,4 +58,5 @@ Designed for local evaluation with sample data. There is no login, access contro
 ## AI development experience
 
 Codex assisted with implementation, dependency review, and automated testing. Code0 has not yet been used. Its assessment activities and independent verification remain pending.
+
 

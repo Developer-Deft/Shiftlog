@@ -269,3 +269,36 @@ article {
     font-size: 14px;
   }
 }
+.handoff {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: #e2f5ee;
+  border-left: 4px solid #168365;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  color: #104b3d;
+}
+.handoff small {
+  color: #326755;
+}
+.handoff > button {
+  color: #104b3d;
+  border-color: #98cabb;
+}
+.handoff textarea {
+  width: 100%;
+  height: min(42vh, 340px);
+  margin: 18px 0;
+  resize: vertical;
+  font:
+    14px/1.6 "Segoe UI",
+    sans-serif;
+  background: #f5faf8;
+}
+.handoff dialog p {
+  margin-top: 8px;
+}

@@ -94,6 +94,13 @@ test("incident lifecycle", async (t) => {
         });
         page.setDefaultTimeout(5000);
         await page.goto(url);
+        await page.getByText(data.title).waitFor();
+        await page.getByText("Preview handoff").click();
+        assert.match(
+          await page.getByLabel("Handoff summary").inputValue(),
+          /0 open/,
+        );
+        await page.getByLabel("Close handoff").click();
         await page.getByText(data.title).click();
         await page.locator("select").selectOption("Monitoring");
         await page.locator("textarea").fill("Watching for recurrence");
@@ -120,6 +127,29 @@ test("incident lifecycle", async (t) => {
         await page.screenshot({ path: "board.png" });
         await page.setViewportSize({ width: 375, height: 812 });
         await page.locator("nav button").nth(2).click();
+        await page.getByText("Preview handoff").click();
+        const preview = page.getByLabel("Handoff summary");
+        const summary = await preview.inputValue();
+        assert.match(summary, /3 open/);
+        assert.ok(
+          summary.indexOf("[P1]") < summary.indexOf("[P2]") &&
+            summary.indexOf("[P2]") < summary.indexOf("[P3]"),
+        );
+        assert.match(summary, /Watching for recurrence/);
+        assert.doesNotMatch(summary, /Rollback complete/);
+        await page.evaluate(() =>
+          Object.defineProperty(navigator, "clipboard", {
+            value: {
+              writeText: async (text) => {
+                window.copied = text;
+              },
+            },
+          }),
+        );
+        await page.getByText("Copy summary").click();
+        assert.equal(await page.evaluate(() => window.copied), summary);
+        await page.getByLabel("Close handoff").click();
+
         assert.equal(await page.locator("button.row").count(), 1);
         await page.getByLabel("Search").fill("unknown");
         await page.getByText(/No matches/).waitFor();

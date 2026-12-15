@@ -118,6 +118,94 @@ function Editor({ item, close, saved }) {
   );
 }
 
+function Handoff() {
+  const [summary, setSummary] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [loading, setLoading] = useState(false);
+  async function prepare() {
+    setLoading(true);
+    setFeedback("");
+    try {
+      const open = (await request())
+        .filter((i) => i.status !== "Resolved")
+        .sort((a, b) => a.severity.localeCompare(b.severity));
+      const lines = open.map((i) =>
+        [
+          `[${i.severity}] ${i.title}`,
+          `${i.service} · ${i.status} · ${i.owner} · ${format(i.updated)}`,
+          i.history.at(-1).note,
+        ].join("\n"),
+      );
+      setSummary(
+        [
+          `Shiftlog · ${new Date().toLocaleString()} · ${open.length} open`,
+          ...lines,
+        ].join("\n\n"),
+      );
+    } catch {
+      setFeedback("Could not load the latest handoff. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(summary);
+      setFeedback("Copied to clipboard.");
+    } catch {
+      setFeedback("Select the summary and copy it manually.");
+    }
+  }
+  return (
+    <div className="handoff">
+      <div>
+        <strong>Shift handoff</strong>
+        <small>
+          All open incidents, highest priority first. Board filters don’t apply.
+        </small>
+      </div>
+      <button disabled={loading} onClick={prepare}>
+        {loading ? "Preparing…" : "Preview handoff →"}
+      </button>
+      {!summary && feedback && <span role="alert">{feedback}</span>}
+      {summary && (
+        <dialog
+          ref={(el) => {
+            if (el && !el.open) el.showModal();
+          }}
+          onCancel={() => {
+            setSummary("");
+            setFeedback("");
+          }}
+        >
+          <button
+            className="close"
+            aria-label="Close handoff"
+            onClick={() => {
+              setSummary("");
+              setFeedback("");
+            }}
+          >
+            ×
+          </button>
+          <h2>Shift handoff</h2>
+          <p>Review the latest notes before sharing.</p>
+          <textarea
+            aria-label="Handoff summary"
+            readOnly
+            value={summary}
+            onFocus={(e) => e.target.select()}
+          />
+          <button className="primary" onClick={copy}>
+            Copy summary
+          </button>
+          <p role="status">{feedback}</p>
+        </dialog>
+      )}
+    </div>
+  );
+}
+
 function Board() {
   const [items, setItems] = useState([]);
   const [filter, setFilter] = useState("All");
@@ -147,14 +235,16 @@ function Board() {
     <>
       <header>
         <div>
-          <b>ϟ</b> Shiftlog <small>Operations workspace</small>
+          <b>ϟ</b> Shiftlog <small>On-call desk</small>
         </div>
       </header>
       <main>
         <aside>
           <div>
             <h1>Incident board</h1>
-            <p>Track service issues and hand off the next step.</p>
+            <p>
+              Log the issue, record the next step, and brief the incoming shift.
+            </p>
           </div>
           <button className="primary" onClick={() => setEditor(true)}>
             ＋ New incident
@@ -175,6 +265,7 @@ function Board() {
             </button>
           ))}
         </nav>
+        <Handoff />
         <aside>
           <input
             aria-label="Search"
