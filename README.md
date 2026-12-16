@@ -57,6 +57,12 @@ Designed for local evaluation with sample data. There is no login, access contro
 
 ## AI development experience
 
-Codex assisted with implementation, dependency review, and automated testing. Code0 has not yet been used. Its assessment activities and independent verification remain pending.
+Codex assisted with implementation, dependency review, and automated testing.
 
+### Code0 activity 1 — Tracing incident creation
 
+I asked Code0 to trace the form submission from `main.jsx` through Express in `app.js` to MongoDB. Its explanation helped me distinguish the request that saves an incident from the request that reloads the board.
+
+I created a sample incident and checked the browser’s Network panel. `POST /api/incidents` returned `201 Created`. I also saw `GET /api/incidents` return `200 OK` and the board show one incident under Investigating. These observations matched the expected API behavior.
+
+Code0 also suggested adding tests because it had missed the existing suite. The project already has valid and invalid creation cases in `test.js`, so this review required no code changes.
