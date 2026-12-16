@@ -66,3 +66,9 @@ I asked Code0 to trace the form submission from `main.jsx` through Express in `a
 I created a sample incident and checked the browser’s Network panel. `POST /api/incidents` returned `201 Created`. I also saw `GET /api/incidents` return `200 OK` and the board show one incident under Investigating. These observations matched the expected API behavior.
 
 Code0 also suggested adding tests because it had missed the existing suite. The project already has valid and invalid creation cases in `test.js`, so this review required no code changes.
+
+### Code0 activity 2 — Checking the shift handoff
+
+I asked Code0 how the handoff chooses incidents and which note it displays. It correctly explained the priority order and latest-note selection, but flagged the way the preview ignores board filters as a bug. I kept that behavior because a filtered view could hide an urgent issue from the incoming engineer.
+
+I moved a P2 email delay to Monitoring and added a new note. The preview listed the P1 login issue first, followed by the P2 with its latest note. After I resolved the P2, I copied the summary again. The open count dropped from two to one, and only the P1 remained.
