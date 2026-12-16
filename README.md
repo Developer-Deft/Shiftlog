@@ -55,6 +55,13 @@ The browser test regenerates board.png from fictional data. It covers creation, 
 
 Designed for local evaluation with sample data. There is no login, access control, live synchronization or pagination. Use Refresh to see changes from another tab. Owner and severity are fixed at creation. History grows with each update. Keep the server private and avoid real operational data.
 
+## Future Improvements
+
+- Require users to sign in before accessing the incident board or API.
+- Define separate permissions for engineers and team leads.
+- Record who made each status change or added a handoff note.
+- Show incident updates in real time so teammates can see changes without refreshing the board.
+
 ## AI development experience
 
 Codex assisted with implementation, dependency review, and automated testing.
