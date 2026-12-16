@@ -47,6 +47,20 @@ test("incident lifecycle", async (t) => {
     note: "Rollback complete",
     revision: 0,
   };
+  await t.test(
+    "rejects a whitespace-only PATCH without changing the incident",
+    async () => {
+      const incidents = db.collection("incidents");
+      const before = await incidents.findOne();
+      assert.equal("/" + before._id, id);
+
+      const response = await send({ ...update, note: " \t\n " }, id);
+      assert.equal(response.status, 400);
+
+      const after = await incidents.findOne({ _id: before._id });
+      assert.deepEqual(after, before);
+    },
+  );
   await t.test("validates identifiers and status", async () => {
     assert.equal((await send(update, "/bad")).status, 400);
     assert.equal((await send(update, "/" + "0".repeat(24))).status, 404);
