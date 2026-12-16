@@ -72,3 +72,9 @@ Code0 also suggested adding tests because it had missed the existing suite. The 
 I asked Code0 how the handoff chooses incidents and which note it displays. It correctly explained the priority order and latest-note selection, but flagged the way the preview ignores board filters as a bug. I kept that behavior because a filtered view could hide an urgent issue from the incoming engineer.
 
 I moved a P2 email delay to Monitoring and added a new note. The preview listed the P1 login issue first, followed by the P2 with its latest note. After I resolved the P2, I copied the summary again. The open count dropped from two to one, and only the P1 remained.
+
+### Code0 activity 3 — Reproducing a conflicting edit
+
+Code0 explained how the PATCH route checks both the incident ID and its revision before saving. I opened the same incident in two tabs, saved a Monitoring update in one, then tried to save an Investigating note from the older view. The second tab showed the HTTP 409 conflict message.
+
+Code0 predicted that the editor would close and discard my draft. In the browser, the dialog stayed open with my note intact, and I could retry. The saved incident remained in Monitoring. Its history contained two identical Monitoring notes at different times and no copy of the rejected note. The revision check prevents stale writes, but it does not deduplicate notes submitted against current revisions.
